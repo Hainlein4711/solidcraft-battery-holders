@@ -1,0 +1,422 @@
+{
+  "id": "battery-holders",
+  "name": "Battery Holders",
+  "version": "0.1.0",
+  "min_host_version": "0.68.0",
+  "description": "Parametric 3D-printable battery holders: cylindrical cell cradles (18650, 21700, AA, AAA, 18350), slide-lid battery boxes with switch cutouts, coin cell holders, Li-ion pack spacers, and USB-C charger bays.",
+  "capabilities": [
+    "commands@0.2"
+  ],
+  "updates": {
+    "github": "Hainlein4711/solidcraft-battery-holders"
+  },
+  "runtime": {
+    "module": "battery-holders.wasm",
+    "commands": [
+      "inspect.measure",
+      "solid.box",
+      "solid.cylinder",
+      "view.fit"
+    ],
+    "ribbon_groups": [
+      {
+        "label": "Battery Holders",
+        "icon": "icons/battery-holders.svg",
+        "entries": [
+          "cell-holder",
+          "slide-lid-box",
+          "coin-cell-holder",
+          "pack-spacer",
+          "charger-bay"
+        ]
+      }
+    ],
+    "entries": [
+      {
+        "name": "cell-holder",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Cylindrical Cell Holder",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/cell-holder.svg",
+          "x-solidcraft-submit-label": "Create Cell Holder",
+          "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-battery-holders#tools",
+          "properties": {
+            "cell_type": {
+              "type": "string",
+              "title": "Cell size",
+              "default": "18650",
+              "oneOf": [
+                { "const": "18650", "title": "18650 (Ø18.5 × 65.2 mm)" },
+                { "const": "21700", "title": "21700 (Ø21.5 × 70.2 mm)" },
+                { "const": "aa", "title": "AA (Ø14.5 × 50.5 mm)" },
+                { "const": "aaa", "title": "AAA (Ø10.5 × 44.5 mm)" },
+                { "const": "18350", "title": "18350 (Ø18.5 × 35.2 mm)" }
+              ],
+              "x-solidcraft-section": "Cell & Layout",
+              "description": "Standard cell diameter and length."
+            },
+            "protected": {
+              "type": "boolean",
+              "title": "Protected cell (+4 mm length)",
+              "default": false,
+              "x-solidcraft-section": "Cell & Layout",
+              "description": "Adds 4 mm bay length for cells with a protection PCB."
+            },
+            "cell_count": {
+              "type": "integer",
+              "title": "Number of cells",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 6,
+              "x-solidcraft-section": "Cell & Layout",
+              "description": "Number of side-by-side cell bays."
+            },
+            "contact_style": {
+              "type": "string",
+              "title": "Contact slot style",
+              "default": "keystone-5209",
+              "oneOf": [
+                { "const": "keystone-5209", "title": "Keystone 5209 / leaf contact" },
+                { "const": "wire-slot", "title": "Direct wire slot" },
+                { "const": "spring-tab", "title": "Wide spring tab" }
+              ],
+              "x-solidcraft-section": "Contacts & Mounting",
+              "description": "End-wall cutout geometry for battery terminals or wires."
+            },
+            "eject_slot": {
+              "type": "boolean",
+              "title": "Bottom thumb-eject slot",
+              "default": true,
+              "x-solidcraft-section": "Contacts & Mounting",
+              "description": "Cuts a slot in the floor to push cells out from underneath."
+            },
+            "mount_ears": {
+              "type": "boolean",
+              "title": "Side mounting ears (Ø3.4 mm)",
+              "default": true,
+              "x-solidcraft-section": "Contacts & Mounting",
+              "description": "Adds M3 mounting tabs on both sides."
+            },
+            "wall": {
+              "type": "number",
+              "title": "Wall thickness",
+              "default": 2.4,
+              "minimum": 1.6,
+              "maximum": 6.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Dimensions & Fit",
+              "description": "Perimeter and divider wall thickness."
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Fit clearance",
+              "default": 0.4,
+              "minimum": 0.1,
+              "maximum": 1.2,
+              "unit": "mm",
+              "x-solidcraft-section": "Dimensions & Fit",
+              "description": "Radial and axial print clearance around each cell."
+            }
+          }
+        }
+      },
+      {
+        "name": "slide-lid-box",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Slide-Lid Battery Box",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/slide-lid-box.svg",
+          "x-solidcraft-submit-label": "Create Battery Box",
+          "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-battery-holders#tools",
+          "properties": {
+            "cell_type": {
+              "type": "string",
+              "title": "Battery type",
+              "default": "aaa",
+              "oneOf": [
+                { "const": "aaa", "title": "AAA" },
+                { "const": "aa", "title": "AA" },
+                { "const": "18650", "title": "18650" },
+                { "const": "21700", "title": "21700" },
+                { "const": "9v", "title": "9 V block" }
+              ],
+              "x-solidcraft-section": "Battery & Features",
+              "description": "Cell format inside the enclosure."
+            },
+            "cell_count": {
+              "type": "integer",
+              "title": "Cell count (ignored for 9 V)",
+              "default": 4,
+              "minimum": 1,
+              "maximum": 4,
+              "x-solidcraft-section": "Battery & Features",
+              "description": "Number of cells in the box (1 to 4)."
+            },
+            "slide_switch": {
+              "type": "boolean",
+              "title": "SS12D00 slide switch cutout",
+              "default": true,
+              "x-solidcraft-section": "Battery & Features",
+              "description": "Cuts an 8.8 × 4.6 mm slide-switch opening in the end wall."
+            },
+            "wire_hole": {
+              "type": "number",
+              "title": "Wire exit hole diameter (0 = none)",
+              "default": 3.0,
+              "minimum": 0.0,
+              "maximum": 8.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Battery & Features",
+              "description": "Lead exit hole through the end wall; 0 omits the hole."
+            },
+            "wall": {
+              "type": "number",
+              "title": "Wall thickness",
+              "default": 2.0,
+              "minimum": 1.6,
+              "maximum": 5.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Dimensions & Fit",
+              "description": "Box wall and floor thickness."
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Slide-lid & cell clearance",
+              "default": 0.25,
+              "minimum": 0.1,
+              "maximum": 0.6,
+              "unit": "mm",
+              "x-solidcraft-section": "Dimensions & Fit",
+              "description": "Fit clearance for the sliding lid rails and cells."
+            }
+          }
+        }
+      },
+      {
+        "name": "coin-cell-holder",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Coin Cell Holder",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/coin-cell-holder.svg",
+          "x-solidcraft-submit-label": "Create Coin Cell Holder",
+          "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-battery-holders#tools",
+          "properties": {
+            "cell_type": {
+              "type": "string",
+              "title": "Coin cell size",
+              "default": "cr2032",
+              "oneOf": [
+                { "const": "cr2032", "title": "CR2032 (Ø20 × 3.2 mm)" },
+                { "const": "cr2025", "title": "CR2025 (Ø20 × 2.5 mm)" },
+                { "const": "cr2016", "title": "CR2016 (Ø20 × 1.6 mm)" },
+                { "const": "cr2450", "title": "CR2450 (Ø24.5 × 5.0 mm)" }
+              ],
+              "x-solidcraft-section": "Cell & Contacts",
+              "description": "Coin cell diameter and height."
+            },
+            "contact_slots": {
+              "type": "boolean",
+              "title": "Top & bottom contact slots",
+              "default": true,
+              "x-solidcraft-section": "Cell & Contacts",
+              "description": "Cuts wire/tab slots for positive and negative contacts."
+            },
+            "mount_holes": {
+              "type": "boolean",
+              "title": "Side mounting tabs (Ø2.8 mm)",
+              "default": true,
+              "x-solidcraft-section": "Cell & Contacts",
+              "description": "Adds two M2.5 mounting tabs."
+            },
+            "wall": {
+              "type": "number",
+              "title": "Wall thickness",
+              "default": 2.0,
+              "minimum": 1.4,
+              "maximum": 4.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Dimensions & Fit",
+              "description": "Rim and base thickness."
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Pocket clearance",
+              "default": 0.25,
+              "minimum": 0.1,
+              "maximum": 0.6,
+              "unit": "mm",
+              "x-solidcraft-section": "Dimensions & Fit",
+              "description": "Radial clearance around the coin cell."
+            }
+          }
+        }
+      },
+      {
+        "name": "pack-spacer",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Li-Ion Pack Spacer",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/pack-spacer.svg",
+          "x-solidcraft-submit-label": "Create Pack Spacer",
+          "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-battery-holders#tools",
+          "properties": {
+            "cell_type": {
+              "type": "string",
+              "title": "Cell size",
+              "default": "18650",
+              "oneOf": [
+                { "const": "18650", "title": "18650 (Ø18.5 mm)" },
+                { "const": "21700", "title": "21700 (Ø21.5 mm)" }
+              ],
+              "x-solidcraft-section": "Grid",
+              "description": "Cylindrical Li-ion cell diameter."
+            },
+            "columns": {
+              "type": "integer",
+              "title": "Columns (series)",
+              "default": 3,
+              "minimum": 1,
+              "maximum": 8,
+              "x-solidcraft-section": "Grid",
+              "description": "Number of cells along X."
+            },
+            "rows": {
+              "type": "integer",
+              "title": "Rows (parallel)",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 6,
+              "x-solidcraft-section": "Grid",
+              "description": "Number of cells along Y."
+            },
+            "busbar_channel": {
+              "type": "boolean",
+              "title": "Nickel-strip busbar channels",
+              "default": true,
+              "x-solidcraft-section": "Grid",
+              "description": "Cuts 2.2 mm top channels between cells for nickel strips."
+            },
+            "spacing": {
+              "type": "number",
+              "title": "Web spacing between cells",
+              "default": 2.0,
+              "minimum": 1.0,
+              "maximum": 6.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Dimensions & Fit",
+              "description": "Minimum material web between adjacent cell bores."
+            },
+            "height": {
+              "type": "number",
+              "title": "Spacer height",
+              "default": 10.0,
+              "minimum": 6.0,
+              "maximum": 25.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Dimensions & Fit",
+              "description": "Height of the cell spacer frame."
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Bore clearance",
+              "default": 0.3,
+              "minimum": 0.1,
+              "maximum": 0.8,
+              "unit": "mm",
+              "x-solidcraft-section": "Dimensions & Fit",
+              "description": "Radial print clearance on each cell bore."
+            }
+          }
+        }
+      },
+      {
+        "name": "charger-bay",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Cell + USB-C Charger Bay",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/charger-bay.svg",
+          "x-solidcraft-submit-label": "Create Charger Bay",
+          "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-battery-holders#tools",
+          "properties": {
+            "cell_type": {
+              "type": "string",
+              "title": "Cell size",
+              "default": "18650",
+              "oneOf": [
+                { "const": "18650", "title": "18650 (Ø18.5 × 65.2 mm)" },
+                { "const": "21700", "title": "21700 (Ø21.5 × 70.2 mm)" }
+              ],
+              "x-solidcraft-section": "Cell & Charger",
+              "description": "Li-ion cell size."
+            },
+            "protected": {
+              "type": "boolean",
+              "title": "Protected cell (+4 mm length)",
+              "default": false,
+              "x-solidcraft-section": "Cell & Charger",
+              "description": "Adds 4 mm bay length for protected cells."
+            },
+            "charger_module": {
+              "type": "string",
+              "title": "Charger / BMS board",
+              "default": "tp4056-usbc",
+              "oneOf": [
+                { "const": "tp4056-usbc", "title": "TP4056 USB-C (26.2 × 17.2 mm)" },
+                { "const": "bms-1s", "title": "1S BMS Strip (28 × 10 mm)" }
+              ],
+              "x-solidcraft-section": "Cell & Charger",
+              "description": "Recessed PCB pocket beside the cell bay."
+            },
+            "mount_ears": {
+              "type": "boolean",
+              "title": "Side mounting ears (Ø3.4 mm)",
+              "default": true,
+              "x-solidcraft-section": "Cell & Charger",
+              "description": "Adds M3 mounting tabs on both sides."
+            },
+            "wall": {
+              "type": "number",
+              "title": "Wall thickness",
+              "default": 2.2,
+              "minimum": 1.8,
+              "maximum": 5.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Dimensions & Fit",
+              "description": "Perimeter and divider wall thickness."
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Fit clearance",
+              "default": 0.35,
+              "minimum": 0.15,
+              "maximum": 0.8,
+              "unit": "mm",
+              "x-solidcraft-section": "Dimensions & Fit",
+              "description": "Radial and PCB pocket clearance."
+            }
+          }
+        }
+      }
+    ],
+    "limits": {
+      "fuel": 1000000000,
+      "memory_mib": 64,
+      "deadline_ms": 10000
+    }
+  }
+}

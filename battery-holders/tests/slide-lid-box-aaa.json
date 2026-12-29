@@ -1,0 +1,20 @@
+{
+  "entry": "slide-lid-box",
+  "params": {
+    "cell_type": "aaa",
+    "cell_count": 4,
+    "slide_switch": true,
+    "wire_hole": 3.0
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "cell_type": "aaa",
+        "cell_count": 4
+      }
+    },
+    "model": {
+      "body_count": 2
+    }
+  }
+}

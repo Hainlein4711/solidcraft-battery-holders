@@ -1,0 +1,18 @@
+{
+  "entry": "coin-cell-holder",
+  "params": {
+    "cell_type": "cr2032",
+    "mount_holes": true,
+    "contact_slots": true
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "cell_type": "cr2032"
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "entry": "pack-spacer",
+  "params": {
+    "cell_type": "18650",
+    "columns": 3,
+    "rows": 2,
+    "busbar_channel": true
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "cell_type": "18650",
+        "cells_total": 6
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

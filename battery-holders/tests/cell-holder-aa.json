@@ -1,0 +1,21 @@
+{
+  "entry": "cell-holder",
+  "params": {
+    "cell_type": "aa",
+    "cell_count": 4,
+    "contact_style": "wire-slot",
+    "eject_slot": true,
+    "mount_ears": true
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "cell_type": "aa",
+        "cell_count": 4
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

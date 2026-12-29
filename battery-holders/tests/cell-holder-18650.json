@@ -1,0 +1,21 @@
+{
+  "entry": "cell-holder",
+  "params": {
+    "cell_type": "18650",
+    "cell_count": 2,
+    "contact_style": "keystone-5209",
+    "eject_slot": true,
+    "mount_ears": true
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "cell_type": "18650",
+        "cell_count": 2
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}
