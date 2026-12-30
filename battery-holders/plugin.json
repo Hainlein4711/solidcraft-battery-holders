@@ -1,7 +1,7 @@
 {
   "id": "battery-holders",
   "name": "Battery Holders",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "min_host_version": "0.68.0",
   "description": "Parametric 3D-printable battery holders: cylindrical cell cradles (18650, 21700, AA, AAA, 18350), slide-lid battery boxes with switch cutouts, coin cell holders, Li-ion pack spacers, and USB-C charger bays.",
   "capabilities": [

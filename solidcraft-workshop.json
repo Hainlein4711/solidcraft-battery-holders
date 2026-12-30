@@ -3,7 +3,7 @@
   "id": "battery-holders",
   "name": "Battery Holders",
   "kind": "plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
   "summary": "Parametric 3D-printable battery holders: 18650/21700/AA/AAA cradles, slide-lid boxes with switch cutouts, coin cell holders, pack spacers, and TP4056 bays.",
@@ -23,7 +23,7 @@
   ],
   "permissions": [],
   "files": [
-    { "asset": "battery-holders-0.1.0.zip", "role": "package" },
+    { "asset": "battery-holders-0.1.1.zip", "role": "package" },
     { "path": "images/workshop-card.png", "role": "image" },
     { "path": "images/cell-holder.png", "role": "image" },
     { "path": "images/slide-lid-box.png", "role": "image" },
