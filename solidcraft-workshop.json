@@ -6,7 +6,7 @@
   "version": "0.1.0",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
-  "summary": "Parametric 3D-printable battery holders: cylindrical cell cradles (18650, 21700, AA, AAA, 18350), slide-lid battery boxes with switch cutouts, coin cell holders, Li-ion pack spacers, and USB-C charger bays.",
+  "summary": "Parametric 3D-printable battery holders: 18650/21700/AA/AAA cradles, slide-lid boxes with switch cutouts, coin cell holders, pack spacers, and TP4056 bays.",
   "description": "README.md",
   "category": "parts",
   "tags": [
