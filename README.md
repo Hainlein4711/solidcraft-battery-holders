@@ -4,7 +4,7 @@
 
 Parametric 3D-printable battery holders in clean-room Rust/WebAssembly: cylindrical cell cradles (`18650`, `21700`, `AA`, `AAA`, `18350`), slide-lid battery boxes with switch cutouts, coin cell holders (`CR2032`, `CR2025`, `CR2016`, `CR2450`), Li-ion pack spacer frames, and combined cell + `TP4056` USB-C charger bays.
 
-**Requires SolidCraft 0.68.0 or newer.** If the install fails, update SolidCraft first.
+**Requires SolidCraft 0.70.0 or newer.** If the install fails, update SolidCraft first.
 
 ## Install
 

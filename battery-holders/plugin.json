@@ -1,11 +1,13 @@
 {
   "id": "battery-holders",
   "name": "Battery Holders",
-  "version": "0.1.1",
-  "min_host_version": "0.68.0",
+  "version": "0.2.0",
+  "min_host_version": "0.70.0",
   "description": "Parametric 3D-printable battery holders: cylindrical cell cradles (18650, 21700, AA, AAA, 18350), slide-lid battery boxes with switch cutouts, coin cell holders, Li-ion pack spacers, and USB-C charger bays.",
   "capabilities": [
-    "commands@0.2"
+    "commands@0.2",
+    "storage@0.1",
+    "forms@0.1"
   ],
   "updates": {
     "github": "Hainlein4711/solidcraft-battery-holders"
@@ -16,7 +18,8 @@
       "inspect.measure",
       "solid.box",
       "solid.cylinder",
-      "view.fit"
+      "view.fit",
+      "plugin.preview"
     ],
     "ribbon_groups": [
       {
@@ -27,7 +30,8 @@
           "slide-lid-box",
           "coin-cell-holder",
           "pack-spacer",
-          "charger-bay"
+          "charger-bay",
+          "edit-last"
         ]
       }
     ],
@@ -49,11 +53,26 @@
               "title": "Cell size",
               "default": "18650",
               "oneOf": [
-                { "const": "18650", "title": "18650 (Ø18.5 × 65.2 mm)" },
-                { "const": "21700", "title": "21700 (Ø21.5 × 70.2 mm)" },
-                { "const": "aa", "title": "AA (Ø14.5 × 50.5 mm)" },
-                { "const": "aaa", "title": "AAA (Ø10.5 × 44.5 mm)" },
-                { "const": "18350", "title": "18350 (Ø18.5 × 35.2 mm)" }
+                {
+                  "const": "18650",
+                  "title": "18650 (Ø18.5 × 65.2 mm)"
+                },
+                {
+                  "const": "21700",
+                  "title": "21700 (Ø21.5 × 70.2 mm)"
+                },
+                {
+                  "const": "aa",
+                  "title": "AA (Ø14.5 × 50.5 mm)"
+                },
+                {
+                  "const": "aaa",
+                  "title": "AAA (Ø10.5 × 44.5 mm)"
+                },
+                {
+                  "const": "18350",
+                  "title": "18350 (Ø18.5 × 35.2 mm)"
+                }
               ],
               "x-solidcraft-section": "Cell & Layout",
               "description": "Standard cell diameter and length."
@@ -79,9 +98,18 @@
               "title": "Contact slot style",
               "default": "keystone-5209",
               "oneOf": [
-                { "const": "keystone-5209", "title": "Keystone 5209 / leaf contact" },
-                { "const": "wire-slot", "title": "Direct wire slot" },
-                { "const": "spring-tab", "title": "Wide spring tab" }
+                {
+                  "const": "keystone-5209",
+                  "title": "Keystone 5209 / leaf contact"
+                },
+                {
+                  "const": "wire-slot",
+                  "title": "Direct wire slot"
+                },
+                {
+                  "const": "spring-tab",
+                  "title": "Wide spring tab"
+                }
               ],
               "x-solidcraft-section": "Contacts & Mounting",
               "description": "End-wall cutout geometry for battery terminals or wires."
@@ -140,11 +168,26 @@
               "title": "Battery type",
               "default": "aaa",
               "oneOf": [
-                { "const": "aaa", "title": "AAA" },
-                { "const": "aa", "title": "AA" },
-                { "const": "18650", "title": "18650" },
-                { "const": "21700", "title": "21700" },
-                { "const": "9v", "title": "9 V block" }
+                {
+                  "const": "aaa",
+                  "title": "AAA"
+                },
+                {
+                  "const": "aa",
+                  "title": "AA"
+                },
+                {
+                  "const": "18650",
+                  "title": "18650"
+                },
+                {
+                  "const": "21700",
+                  "title": "21700"
+                },
+                {
+                  "const": "9v",
+                  "title": "9 V block"
+                }
               ],
               "x-solidcraft-section": "Battery & Features",
               "description": "Cell format inside the enclosure."
@@ -215,10 +258,22 @@
               "title": "Coin cell size",
               "default": "cr2032",
               "oneOf": [
-                { "const": "cr2032", "title": "CR2032 (Ø20 × 3.2 mm)" },
-                { "const": "cr2025", "title": "CR2025 (Ø20 × 2.5 mm)" },
-                { "const": "cr2016", "title": "CR2016 (Ø20 × 1.6 mm)" },
-                { "const": "cr2450", "title": "CR2450 (Ø24.5 × 5.0 mm)" }
+                {
+                  "const": "cr2032",
+                  "title": "CR2032 (Ø20 × 3.2 mm)"
+                },
+                {
+                  "const": "cr2025",
+                  "title": "CR2025 (Ø20 × 2.5 mm)"
+                },
+                {
+                  "const": "cr2016",
+                  "title": "CR2016 (Ø20 × 1.6 mm)"
+                },
+                {
+                  "const": "cr2450",
+                  "title": "CR2450 (Ø24.5 × 5.0 mm)"
+                }
               ],
               "x-solidcraft-section": "Cell & Contacts",
               "description": "Coin cell diameter and height."
@@ -277,8 +332,14 @@
               "title": "Cell size",
               "default": "18650",
               "oneOf": [
-                { "const": "18650", "title": "18650 (Ø18.5 mm)" },
-                { "const": "21700", "title": "21700 (Ø21.5 mm)" }
+                {
+                  "const": "18650",
+                  "title": "18650 (Ø18.5 mm)"
+                },
+                {
+                  "const": "21700",
+                  "title": "21700 (Ø21.5 mm)"
+                }
               ],
               "x-solidcraft-section": "Grid",
               "description": "Cylindrical Li-ion cell diameter."
@@ -358,8 +419,14 @@
               "title": "Cell size",
               "default": "18650",
               "oneOf": [
-                { "const": "18650", "title": "18650 (Ø18.5 × 65.2 mm)" },
-                { "const": "21700", "title": "21700 (Ø21.5 × 70.2 mm)" }
+                {
+                  "const": "18650",
+                  "title": "18650 (Ø18.5 × 65.2 mm)"
+                },
+                {
+                  "const": "21700",
+                  "title": "21700 (Ø21.5 × 70.2 mm)"
+                }
               ],
               "x-solidcraft-section": "Cell & Charger",
               "description": "Li-ion cell size."
@@ -376,8 +443,14 @@
               "title": "Charger / BMS board",
               "default": "tp4056-usbc",
               "oneOf": [
-                { "const": "tp4056-usbc", "title": "TP4056 USB-C (26.2 × 17.2 mm)" },
-                { "const": "bms-1s", "title": "1S BMS Strip (28 × 10 mm)" }
+                {
+                  "const": "tp4056-usbc",
+                  "title": "TP4056 USB-C (26.2 × 17.2 mm)"
+                },
+                {
+                  "const": "bms-1s",
+                  "title": "1S BMS Strip (28 × 10 mm)"
+                }
               ],
               "x-solidcraft-section": "Cell & Charger",
               "description": "Recessed PCB pocket beside the cell bay."
@@ -411,12 +484,25 @@
             }
           }
         }
+      },
+      {
+        "name": "edit-last",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "title": "Edit Last Part",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-submit-label": "Reopen Last Dialog",
+          "x-solidcraft-icon": "icons/edit-last.svg",
+          "properties": {}
+        }
       }
     ],
     "limits": {
       "fuel": 1000000000,
       "memory_mib": 64,
       "deadline_ms": 10000
-    }
+    },
+    "data_format": 1
   }
 }
